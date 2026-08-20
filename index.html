@@ -4,15 +4,21 @@
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>Unity Web Player | ShrimpShooter</title>
-    <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css">
-  <script src="TemplateData/profiler.js"></script>
+  <style>
+    body { margin: 0; padding: 0; background: #232323; }
+    #unity-container { display: flex; justify-content: center; align-items: center; height: 100vh; }
+    #unity-canvas { background: #231F20; }
+    #unity-loading-bar { position: absolute; text-align: center; }
+    #unity-progress-bar-empty { width: 141px; height: 18px; margin-top: 10px; background: #383838; border-radius: 9px; }
+    #unity-progress-bar-full { width: 0%; height: 18px; background: #f0f0f0; border-radius: 9px; }
+    #unity-warning { position: absolute; left: 50%; top: 5%; transform: translate(-50%); background: white; padding: 10px; display: none; }
+    #unity-footer { display: none; }
+  </style>
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
       <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
       <div id="unity-loading-bar">
-        <div id="unity-logo"></div>
         <div id="unity-progress-bar-empty">
           <div id="unity-progress-bar-full"></div>
         </div>
@@ -52,7 +58,7 @@
         updateBannerVisibility();
       }
 
-      var buildUrl = "Build";
+      var buildUrl = ".";
       var loaderUrl = buildUrl + "/builds.loader.js";
       var config = {
         arguments: [],
