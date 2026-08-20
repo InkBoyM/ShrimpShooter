@@ -5,10 +5,10 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>Unity Web Player | ShrimpShooter</title>
   <style>
-    body { margin: 0; padding: 0; background: #232323; }
-    #unity-container { display: flex; justify-content: center; align-items: center; height: 100vh; }
-    #unity-canvas { background: #231F20; }
-    #unity-loading-bar { position: absolute; text-align: center; }
+    html, body { margin: 0; padding: 0; overflow: hidden; background: #232323; }
+    #unity-container { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; }
+    #unity-canvas { width: 100%; height: 100%; display: block; background: #231F20; }
+    #unity-loading-bar { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
     #unity-progress-bar-empty { width: 141px; height: 18px; margin-top: 10px; background: #383838; border-radius: 9px; }
     #unity-progress-bar-full { width: 0%; height: 18px; background: #f0f0f0; border-radius: 9px; }
     #unity-warning { position: absolute; left: 50%; top: 5%; transform: translate(-50%); background: white; padding: 10px; display: none; }
@@ -17,7 +17,7 @@
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
-      <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
+      <canvas id="unity-canvas" tabindex="-1"></canvas>
       <div id="unity-loading-bar">
         <div id="unity-progress-bar-empty">
           <div id="unity-progress-bar-full"></div>
